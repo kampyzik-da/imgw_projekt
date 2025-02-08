@@ -16,6 +16,7 @@ PREDICTED_DIR = DATA_DIR / "predictions"
 PREDICTED_DIR.mkdir(parents=True, exist_ok=True)
 
 NINE = 9
+ROK = 2001
 
 
 class IMGWSimpleForecaster:
@@ -98,11 +99,8 @@ class IMGWSimpleForecaster:
         file_patterns = self._get_file_patterns(station_id, category, start_time, end_time)
         station_data = []
 
-        print(f"File patterns for station {station_id}: {file_patterns}")  # Debugging statement
-
         for file_pattern in file_patterns:
             file_path = SEPARATED_DIR / file_pattern
-            print(f"Checking file: {file_path}")  # Debugging statement
             if file_path.exists():
                 if category == "Temperatura":
                     df = pd.read_csv(
@@ -146,7 +144,7 @@ class IMGWSimpleForecaster:
                             errors="coerce",
                         )
                     except Exception as e:
-                        logger.warning(f"Problem z konwersją date w stacji {station_id}: {e}")
+                        logger.warning("Problem z konwersją date w stacji %s: %s", station_id, e)
 
                     df["Stacja"] = station_id
                     df["Opady"] = pd.to_numeric(df["Opady"], errors="coerce")
@@ -187,8 +185,7 @@ class IMGWSimpleForecaster:
                         for month in range(1, end_month + 1):
                             file_patterns.append(f"{station_id}_k_d_{month}_{year}.csv")
                     else:
-                        for month in range(1, 13):
-                            file_patterns.append(f"{station_id}_k_d_{month}_{year}.csv")
+                        file_patterns.extend([f"{station_id}_k_d_{month}_{year}.csv" for month in range(1, 13)])
                 elif category == "Opady":
                     if year < 2001:
                         file_patterns.append(f"{station_id}_o_d_{year}.csv")
@@ -204,7 +201,7 @@ class IMGWSimpleForecaster:
 
         return file_patterns
 
-    def _predict(self, data: pd.DataFrame, category: str):
+    def _predict(self, data: pd.DataFrame, category: str) -> list:
         data = data.sort_values("Data")
         data["Dni"] = (data["Data"] - data["Data"].min()).dt.days
 
@@ -221,14 +218,14 @@ class IMGWSimpleForecaster:
 
     def _plot_forecast(
         self,
-        data,
-        forecast_dates,
-        forecast_values,
-        category,
-        station_id,
-        start_date,
-        end_date,
-    ):
+        data: pd.DataFrame,
+        forecast_dates: list,
+        forecast_values: pd.DataFrame,
+        category: str,
+        station_id: int,
+        start_date: str,
+        end_date: str,
+    ) -> None:
         plt.figure(figsize=(10, 5))
         plt.scatter(data["Data"], data[category], label="Dane historyczne", marker="o")
         plt.plot(

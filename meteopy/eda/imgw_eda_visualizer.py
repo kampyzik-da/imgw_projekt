@@ -178,7 +178,7 @@ class IMGWDataVisualizer:
 
         return pd.concat(all_data) if all_data else pd.DataFrame()
 
-    def _get_file_patterns(self, station_id, category, start_time, end_time):
+    def _get_file_patterns(self, station_id: str, category: str, start_time: str, end_time: str):
         """Generuje nazwy plików na podstawie zakresu lat i numeru ID stacji."""
         start_year = start_time.year
         end_year = end_time.year
@@ -222,7 +222,7 @@ class IMGWDataVisualizer:
 
         return file_patterns
 
-    def _create_plot(self, data, category, start_time, end_time):
+    def _create_plot(self, data, category, start_time, end_time) -> None:
         """Tworzy i zapisuje wykres szeregu czasowego."""
         plt.figure(figsize=(12, 6))
         if category == "temperatura":
@@ -241,7 +241,6 @@ class IMGWDataVisualizer:
         filename = PLOT_DIR / f"{category}_{start_time.strftime('%Y-%m-%d')}_{end_time.strftime('%Y-%m-%d')}.png"
         plt.savefig(filename, bbox_inches="tight")
         plt.show()
-        print(f"Wykres zapisano jako {filename}")
 
     def _get_all_station_ids(self):
         """Pobiera wszystkie dostępne ID stacji z plików w katalogu SEPARATED_DIR."""

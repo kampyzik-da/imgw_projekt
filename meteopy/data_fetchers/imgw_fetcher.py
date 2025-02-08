@@ -86,7 +86,8 @@ class IMGWDataFetcher:
         else:
             logger.error("Błąd pobierania pliku: %s (Status: %s)", url, response.status_code)
 
-    def _unzip_file(self, zip_path: Path) -> None:
+    @staticmethod
+    def _unzip_file(zip_path: Path) -> None:
         """Wypakowuje plik ZIP do tego samego katalogu."""
         with zipfile.ZipFile(zip_path, "r") as zip_ref:
             zip_ref.extractall(zip_path.parent)
@@ -191,21 +192,20 @@ class IMGWDataFetcher:
             try:
                 station_id = input(f"Podaj number stacji (zakres: {min_station}-{max_station}): ").strip()
                 if not station_id.isdigit():
-                    raise ValueError("Number stacji musi składać się wyłącznie z cyfr.")
+                    msg = "Number stacji musi składać się wyłącznie z cyfr."
+                    raise ValueError(msg)
 
                 station_id = int(station_id)
                 if not min_station <= station_id <= max_station:
-                    raise ValueError(f"Number stacji musi być w przedziale {min_station}-{max_station}.")
+                    msg = f"Number stacji musi być w przedziale {min_station}-{max_station}."
+                    raise ValueError(msg)
 
                 if year >= ROK:
                     test_url = f"{BASE_URL}/synop/{year}/{year}_{station_id}_s.zip"
                 elif START_YEAR <= year <= END_YEAR:
                     test_url = f"{BASE_URL}/synop/1960_1965/1960_1965_{station_id}_s.zip"
                 else:
-                    if year % 5 == 0:
-                        start_period = year - 4
-                    else:
-                        start_period = year - (year % 5 - 1)
+                    start_period = year - 4 if year % 5 == 0 else year - (year % 5 - 1)
                     test_url = (
                         f"{BASE_URL}/synop/{start_period}_{start_period + 4}/"
                         f"{start_period}_{start_period + 4}_{station_id}_s.zip"
