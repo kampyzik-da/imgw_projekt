@@ -94,6 +94,7 @@ ignore = [
     "FIX", # see: https://pypi.org/project/flake8-fixme - too restrictive
     "PLR0913", # see: https://pypi.org/project/Pylint - Too many arguments in function definition
     "PLR0917", # see: https://pypi.org/project/Pylint - Too many positional arguments
+    "PT009"
 ]
 
 [tool.ruff.format]
