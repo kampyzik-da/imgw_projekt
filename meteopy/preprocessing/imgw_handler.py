@@ -70,7 +70,7 @@ class IMGWDataHandler:
             logger.warning("⚠️ Pomiń: %s, za mało kolumn", file_path)
             return
 
-        station_col = df1.columns[0]  # Kod stacji
+            station_col = df1.columns[0]  # Kod stacji
 
         # Grupowanie według ID stacji
         for station_id, station_data in df1.groupby(station_col):

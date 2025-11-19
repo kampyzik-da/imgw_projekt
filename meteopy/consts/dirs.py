@@ -19,6 +19,7 @@ KLIMAT_DIR: Path = DOWNLOADED_DIR / "klimat"
 OPAD_DIR: Path = DOWNLOADED_DIR / "opad"
 SYNOP_DIR: Path = DOWNLOADED_DIR / "synop"
 
+
 directories: list[Path] = [DATA_DIR, DOWNLOADED_DIR, KLIMAT_DIR, OPAD_DIR, SYNOP_DIR]
 
 # Tworzymy foldery, jeśli nie istnieją
